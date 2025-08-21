@@ -1,0 +1,80 @@
+import React, { useState } from "react";
+
+function App() {
+  const [watchlist, setWatchlist] = useState([]);
+  const [movie, setMovie] = useState({ title: "", genre: "", rating: "", status: "Want to Watch", review: "" });
+
+  // Add movie to list
+  const addMovie = () => {
+    if (!movie.title) return;
+    setWatchlist([...watchlist, movie]);
+    setMovie({ title: "", genre: "", rating: "", status: "Want to Watch", review: "" });
+  };
+
+  // Delete movie
+  const deleteMovie = (index) => {
+    setWatchlist(watchlist.filter((_, i) => i !== index));
+  };
+
+  return (
+    <div style={{ padding: "20px", fontFamily: "Arial" }}>
+      <h1>🎬 Movie/TV Show Watchlist</h1>
+
+      {/* Input Form */}
+      <input
+        type="text"
+        placeholder="Movie/Show Title"
+        value={movie.title}
+        onChange={(e) => setMovie({ ...movie, title: e.target.value })}
+      />
+      <input
+        type="text"
+        placeholder="Genre"
+        value={movie.genre}
+        onChange={(e) => setMovie({ ...movie, genre: e.target.value })}
+      />
+      <input
+        type="number"
+        placeholder="Rating (1-10)"
+        value={movie.rating}
+        onChange={(e) => setMovie({ ...movie, rating: e.target.value })}
+      />
+      <select
+        value={movie.status}
+        onChange={(e) => setMovie({ ...movie, status: e.target.value })}
+      >
+        <option>Want to Watch</option>
+        <option>Watching</option>
+        <option>Watched</option>
+      </select>
+      <textarea
+        placeholder="Your Review/Notes"
+        value={movie.review}
+        onChange={(e) => setMovie({ ...movie, review: e.target.value })}
+      />
+      <button onClick={addMovie}>Add to Watchlist</button>
+
+      {/* Watchlist Display */}
+      <h2>📌 My Watchlist</h2>
+      {watchlist.length === 0 ? (
+        <p>No movies/shows added yet.</p>
+      ) : (
+        <ul>
+          {watchlist.map((item, index) => (
+            <li key={index} style={{ marginBottom: "10px" }}>
+              <b>{item.title}</b> ({item.genre}) ⭐ {item.rating}/10  
+              <br />
+              Status: {item.status}
+              <br />
+              Notes: {item.review || "None"}
+              <br />
+              <button onClick={() => deleteMovie(index)}>❌ Remove</button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+export default App;
